@@ -33,6 +33,7 @@ const TITLE_BREAKS: Record<string, string> = {
   moyougae: "もようがえ◇シミュレーター",
   "sase-keiba": "差せ！◇競馬と音ゲー",
   "otosuna-choco": "おとすな◇チョコレート",
+  malatang: "マーラータン◇シミュレーター",
 };
 
 /**

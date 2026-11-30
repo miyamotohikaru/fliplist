@@ -489,6 +489,19 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "brown",
   },
+  {
+    slug: "malatang",
+    code: "HVC-ML",
+    title: "マーラータンシミュレーター",
+    kana: "まーらーたんしみゅれーたー",
+    romaji: "MALATANG SIMULATOR",
+    desc: "世界中の具から好きなだけ選んで◇自分だけのマーラータンを作れるゲーム",
+    url: "https://malatangsimulator.kosukuma.com/",
+    status: "released",
+    date: "2026-11-29",
+    owner: "",
+    shell: "orange",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */
