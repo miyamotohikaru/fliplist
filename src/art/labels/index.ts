@@ -32,6 +32,7 @@ import { art as art_wataame } from "./wataame";
 import { art as art_moyougae } from "./moyougae";
 import { art as art_settai_othello } from "./settai-othello";
 import { art as art_sase_keiba } from "./sase-keiba";
+import { art as art_otosuna_choco } from "./otosuna-choco";
 
 // 並び順は flips.ts と揃えてある。
 const ALL: LabelArt[] = [
@@ -68,6 +69,7 @@ const ALL: LabelArt[] = [
   art_moyougae,
   art_settai_othello,
   art_sase_keiba,
+  art_otosuna_choco,
 ];
 
 export const LABELS: Record<string, LabelArt> = Object.fromEntries(
