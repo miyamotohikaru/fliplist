@@ -476,6 +476,19 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "navy",
   },
+  {
+    slug: "otosuna-choco",
+    code: "HVC-OC",
+    title: "おとすなチョコレート",
+    kana: "おとすなちょこれーと",
+    romaji: "DON'T DROP CHOCO",
+    desc: "超高速のランニングマシンから流れてくるチョコを◇5秒で何個食べられるか競うゲーム",
+    url: "https://dontdropchoco.kosukuma.com/",
+    status: "released",
+    date: "2026-11-27",
+    owner: "",
+    shell: "brown",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */
