@@ -352,7 +352,7 @@ export const FLIPS: Flip[] = [
     title: "ぶつかりおじさん",
     kana: "ぶつかりおじさん",
     romaji: "BUMPING OJISAN",
-    desc: "あのおじさんになって◆街中の人に肩をぶつけるゲーム",
+    desc: "あのおじさんになって◇街中の人に肩をぶつけるゲーム",
     url: "https://butsukari-ojisan.kosukuma.com/",
     status: "released",
     date: "2026-11-12",
