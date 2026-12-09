@@ -502,6 +502,19 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "orange",
   },
+  {
+    slug: "okisumaho",
+    code: "HVC-PD",
+    title: "スマホを置くゲーム",
+    kana: "すまほをおくげーむ",
+    romaji: "PUT YOUR PHONE DOWN",
+    desc: "スマホ依存症から脱却できるゲーム",
+    url: "https://putyourphonedown.kosukuma.com/",
+    status: "released",
+    date: "2026-12-06",
+    owner: "",
+    shell: "green",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */

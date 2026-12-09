@@ -34,6 +34,7 @@ const TITLE_BREAKS: Record<string, string> = {
   "sase-keiba": "差せ！◇競馬と音ゲー",
   "otosuna-choco": "おとすな◇チョコレート",
   malatang: "マーラータン◇シミュレーター",
+  okisumaho: "スマホを◇置くゲーム",
 };
 
 /**
