@@ -3,8 +3,11 @@
 //   node tools/export-gifs.mjs hanabi ... … 指定した slug だけ
 //
 // 書き出し先:
-//   gif/cassette/<slug>.gif … 一覧と同じカセット（外装つき・背景は透明）
-//   gif/label/<slug>.gif    … ラベルの絵だけ
+//   gif/cassette/<番号>-<slug>.gif … 一覧と同じカセット（外装つき・背景は透明）
+//   gif/label/<番号>-<slug>.gif    … ラベルの絵だけ
+// 番号は公開順。サイトの一覧の「No.」と同じ（公開中のものだけを flips.ts の並びで数える）。
+// まだ公開していないものは番号なしの <slug>.gif。
+// 番号が変わったときのために、同じ slug の古いファイル（番号ちがい・番号なし）は消してから書く。
 //
 // 動きはサイトと同じ。1周3秒を12コマ（0.25秒ずつ）に割って描き、
 // 同じ絵が続くコマは1コマにまとめる（その分だけ長く見せる）。
@@ -17,13 +20,14 @@ const ZOOM = 8;
 const PERIOD_CS = 300; // 1周の長さ（1/100秒）。PixelCanvas の period={3} と揃える
 const STEPS = 12; // PixelCanvas の STEPS と揃える
 
-const jiti = createJiti(import.meta.url, { interopDefault: true });
+const jiti = createJiti(import.meta.url, { interopDefault: true, alias: { "@": path.resolve("src") } });
 const root = path.resolve("src");
 const { PixelGfx } = await jiti.import(path.join(root, "art/gfx.ts"));
 const { drawCartridge } = await jiti.import(path.join(root, "art/cartridge.ts"));
 const { CART } = await jiti.import(path.join(root, "art/spec.ts"));
 const { LABELS } = await jiti.import(path.join(root, "art/labels/index.ts"));
 const { FLIPS } = await jiti.import(path.join(root, "data/flips.ts"));
+const { isOpen } = await jiti.import(path.join(root, "components/retro/util.ts"));
 
 // ── 1コマを描く ─────────────────────────────────────────
 function drawLabel(art, t) {
@@ -190,9 +194,24 @@ if (targets.length === 0) {
 }
 fs.mkdirSync("gif/cassette", { recursive: true });
 fs.mkdirSync("gif/label", { recursive: true });
+// サイトの一覧と同じ番号（公開中のものだけを数える）
+const opened = FLIPS.filter(isOpen);
+const digits = Math.max(2, String(opened.length).length);
+function fileName(flip) {
+  const n = opened.indexOf(flip);
+  return n < 0 ? `${flip.slug}.gif` : `${String(n + 1).padStart(digits, "0")}-${flip.slug}.gif`;
+}
+function removeOld(dir, slug) {
+  for (const f of fs.readdirSync(dir))
+    if (f === `${slug}.gif` || new RegExp(`^\\d+-${slug.replace(/[-]/g, "\\-")}\\.gif$`).test(f))
+      fs.unlinkSync(path.join(dir, f));
+}
 for (const flip of targets) {
   const art = LABELS[flip.slug];
-  fs.writeFileSync(`gif/cassette/${flip.slug}.gif`, animate((t) => drawCassette(flip, art, t), CART.W, CART.H));
-  fs.writeFileSync(`gif/label/${flip.slug}.gif`, animate((t) => drawLabel(art, t), CART.LABEL_W, CART.LABEL_H));
-  console.log(`gif/cassette/${flip.slug}.gif  gif/label/${flip.slug}.gif  ${flip.title}`);
+  const name = fileName(flip);
+  removeOld("gif/cassette", flip.slug);
+  removeOld("gif/label", flip.slug);
+  fs.writeFileSync(`gif/cassette/${name}`, animate((t) => drawCassette(flip, art, t), CART.W, CART.H));
+  fs.writeFileSync(`gif/label/${name}`, animate((t) => drawLabel(art, t), CART.LABEL_W, CART.LABEL_H));
+  console.log(`${name}  ${flip.title}`);
 }
