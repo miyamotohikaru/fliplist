@@ -4,7 +4,7 @@
 //
 // 書き出し先:
 //   gif/cassette/<番号>-<slug>.gif … 一覧と同じカセット（外装つき・背景は透明）
-//   gif/label/<番号>-<slug>.gif    … ラベルの絵だけ
+//   （ラベルの絵だけのGIFは作らない。2026-12-12 ユーザー「labelはいらない」）
 // 番号は公開順。サイトの一覧の「No.」と同じ（公開中のものだけを flips.ts の並びで数える）。
 // まだ公開していないものは番号なしの <slug>.gif。
 // 番号が変わったときのために、同じ slug の古いファイル（番号ちがい・番号なし）は消してから書く。
@@ -193,7 +193,6 @@ if (targets.length === 0) {
   process.exit(1);
 }
 fs.mkdirSync("gif/cassette", { recursive: true });
-fs.mkdirSync("gif/label", { recursive: true });
 // サイトの一覧と同じ番号（公開中のものだけを数える）
 const opened = FLIPS.filter(isOpen);
 const digits = Math.max(2, String(opened.length).length);
@@ -210,8 +209,6 @@ for (const flip of targets) {
   const art = LABELS[flip.slug];
   const name = fileName(flip);
   removeOld("gif/cassette", flip.slug);
-  removeOld("gif/label", flip.slug);
   fs.writeFileSync(`gif/cassette/${name}`, animate((t) => drawCassette(flip, art, t), CART.W, CART.H));
-  fs.writeFileSync(`gif/label/${name}`, animate((t) => drawLabel(art, t), CART.LABEL_W, CART.LABEL_H));
   console.log(`${name}  ${flip.title}`);
 }
