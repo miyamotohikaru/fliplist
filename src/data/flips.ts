@@ -515,6 +515,19 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "green",
   },
+  {
+    slug: "hanabi",
+    code: "HVC-FW",
+    title: "おえかき花火シミュレーター",
+    kana: "おえかきはなびしみゅれーたー",
+    romaji: "FIREWORKS SIMULATOR",
+    desc: "描いた絵がそのまま夜空の花火になるゲーム",
+    url: "https://fireworkssimulator.kosukuma.com/",
+    status: "released",
+    date: "2026-12-11",
+    owner: "",
+    shell: "black",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */
