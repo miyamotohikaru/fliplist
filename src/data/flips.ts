@@ -528,6 +528,19 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "black",
   },
+  {
+    slug: "bento",
+    code: "HVC-BT",
+    title: "おべんとうシミュレーター",
+    kana: "おべんとうしみゅれーたー",
+    romaji: "BENTO SIMULATOR",
+    desc: "好きなおかずを好きなだけ詰めて◇自分だけのお弁当を作れるゲーム",
+    url: "https://bentosimulator.kosukuma.com/",
+    status: "released",
+    date: "2026-12-12",
+    owner: "",
+    shell: "red",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */
