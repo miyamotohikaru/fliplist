@@ -36,6 +36,7 @@ const TITLE_BREAKS: Record<string, string> = {
   malatang: "マーラータン◇シミュレーター",
   okisumaho: "スマホを◇置くゲーム",
   hanabi: "おえかき花火◇シミュレーター",
+  bento: "おべんとう◇シミュレーター",
 };
 
 /**
