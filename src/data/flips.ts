@@ -541,6 +541,19 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "red",
   },
+  {
+    slug: "snowman",
+    code: "HVC-SM",
+    title: "ゆきだるまシミュレーター",
+    kana: "ゆきだるましみゅれーたー",
+    romaji: "SNOWMAN SIMULATOR",
+    desc: "こすくまくんと雪玉を転がして◇自分だけの雪だるまを作れるゲーム",
+    url: "https://snowmansimulator.kosukuma.com/",
+    status: "released",
+    date: "2026-12-19",
+    owner: "",
+    shell: "white",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */
