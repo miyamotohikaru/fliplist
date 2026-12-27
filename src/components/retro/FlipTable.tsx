@@ -38,6 +38,7 @@ const TITLE_BREAKS: Record<string, string> = {
   hanabi: "おえかき花火◇シミュレーター",
   bento: "おべんとう◇シミュレーター",
   snowman: "ゆきだるま◇シミュレーター",
+  umarebi: "生まれた日、◇なにがあった？",
 };
 
 /**
