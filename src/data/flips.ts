@@ -560,7 +560,7 @@ export const FLIPS: Flip[] = [
     title: "生まれた日、なにがあった？",
     kana: "うまれたひ、なにがあった？",
     romaji: "UMAREBI",
-    desc: "生年月日を入れると日めくりがその日までさかのぼって◇うまれた日のできごとや暦が1枚のカレンダーになる",
+    desc: "生年月日を入れると◇日めくりがその日までさかのぼって◇うまれた日のできごとや暦が1枚のカレンダーになる",
     url: "https://umarebi.kosukuma.com/",
     status: "released",
     date: "2026-12-25",
