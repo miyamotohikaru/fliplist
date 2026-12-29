@@ -567,6 +567,19 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "cream",
   },
+  {
+    slug: "reversecrane",
+    code: "HVC-NB",
+    title: "おえかきぬいぐるみバトル",
+    kana: "おえかきぬいぐるみばとる",
+    romaji: "DOODLE PLUSH BATTLE",
+    desc: "描いた絵がぬいぐるみになって◇クレーンゲームの中でアームを取り合うゲーム",
+    url: "https://reversecranegame.kosukuma.com/",
+    status: "released",
+    date: "2026-12-28",
+    owner: "",
+    shell: "purple",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */
