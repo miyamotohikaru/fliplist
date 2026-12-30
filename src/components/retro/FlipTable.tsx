@@ -40,6 +40,8 @@ const TITLE_BREAKS: Record<string, string> = {
   snowman: "ゆきだるま◇シミュレーター",
   umarebi: "生まれた日、◇なにがあった？",
   reversecrane: "おえかき◇ぬいぐるみバトル",
+  kyokan: "教習所の◇教官シュミレーター",
+  aquarium: "アクアリウム◇シミュレーター",
 };
 
 /**

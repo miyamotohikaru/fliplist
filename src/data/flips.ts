@@ -580,6 +580,32 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "purple",
   },
+  {
+    slug: "kyokan",
+    code: "HVC-KY",
+    title: "教習所の教官シュミレーター",
+    kana: "きょうしゅうじょのきょうかんしゅみれーたー",
+    romaji: "KYOKAN SIMULATOR",
+    desc: "教官になって教習車のとなりの席から◇止めたりなぐったり運転を代わったりするゲーム",
+    url: "https://kuruma-kyoukan.kosukuma.com/",
+    status: "released",
+    date: "2026-12-29",
+    owner: "",
+    shell: "skyblue",
+  },
+  {
+    slug: "aquarium",
+    code: "HVC-AQ",
+    title: "アクアリウムシミュレーター",
+    kana: "あくありうむしみゅれーたー",
+    romaji: "AQUARIUM SIMULATOR",
+    desc: "土や石や水草や魚を置いて◇こすくまくんと自分だけの水槽を作れるゲーム",
+    url: "https://aquariumsimulator.kosukuma.com/",
+    status: "released",
+    date: "2026-12-29",
+    owner: "",
+    shell: "black",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */
