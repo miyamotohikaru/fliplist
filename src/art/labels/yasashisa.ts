@@ -1,13 +1,14 @@
 import type { LabelArt } from "./types";
 import type { PixelGfx } from "../gfx";
-import { drawKosukumaSmall, KUMA } from "../kosukuma";
+import { drawKosukumaCheer, KUMA } from "../kosukuma";
 
 // やさしさシミュレーター — こすくまくんが あなたの やさしさを はかる ゲーム。
 // しつもんは 10こ、こたえは 3つから 1つ。こたえると ハートが たまる。
 //
 // 図の骨組み: 実物（OGの絵・トップ画面）どおり、うすいピンクの地に
 //   左は ピンクのハート、その下に 緑の「やさしさ」、くすんだ緑の「シミュレーター」。
-//   右には こすくまくん。公式の小さい立ち姿（kosukuma.ts）をそのまま置く（手で描き直さない）。
+//   右には こすくまくん。ゲームの中で手をふっている姿（kosukuma.ts の drawKosukumaCheer、
+//   出典はゲームの部品 rig/cheer）をそのまま置く（手で描き直さない。ユーザー指定）。
 //   こすくまくんの上を うすいピンクの小さなハートが ただよう（OGの絵の右上と同じ）。
 //   題字は Hachi Maru Pop（OFL）。「やさしさ」は 12px を焼いたもの（「さ」だけは「こ」に見えたので手で直した）。
 //   「シミュレーター」は 9px を焼いたものが崩れたので、焼いた形を下敷きに 1字ずつ手で組み直した。
@@ -104,7 +105,7 @@ export const art: LabelArt = {
     // ── こすくまくん（右）────────────────────────────────
     // 姿は kosukuma.ts が正解。ここでは置くだけ（動かすのは位置だけ）
     g.ellipse(56, 31, 9, 1, SHADOW);
-    drawKosukumaSmall(g, 46, 5 - (k === 3 ? 1 : 0));
+    drawKosukumaCheer(g, 47, 3 - (k === 3 ? 1 : 0));
 
     // ── ただよう小さなハート ─────────────────────────────
     floater(g, 39, 8, k);

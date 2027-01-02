@@ -188,7 +188,7 @@ const T_SIM = row([G_SHI, G_MI, G_XYU, G_RE, G_BAR, G_TA, G_BAR], 1);
 const SIGN_X = 1;
 const SIGN_W = 46;
 const PAPER_Y = 3;
-const LACE_Y = 28;
+const LACE_Y = 25;
 function sign(g: PixelGfx) {
   const x = SIGN_X;
   const w = SIGN_W;
@@ -214,56 +214,58 @@ function sign(g: PixelGfx) {
   g.vline(x + w - 1, 1, 3, PIN_D);
 }
 
-// ── パン（天板の上。左から バゲット・クロワッサン・メロンパン・うずまきパン・あんパン）──
+// ── パン（手前の天板に大きく。左から バゲット・メロンパン・クロワッサン）──
+// ユーザーの指定で「パンをもっと主張」させるため、天板を高くして 3つを大きく描いた
 function baguette(g: PixelGfx, x: number, y: number) {
   g.blit(
     x,
     y,
     [
-      "....ddddddddddd...",
-      "..ddLLLLLLLLLLLdd.",
-      ".dLcLLcLLcLLcLLLcd",
-      "dccLccLccLccLcccd.",
-      "dcccccccccccccdd..",
-      ".ddddddddddddd....",
+      "......dddddddddddddd....",
+      "...dddLLLLLLLLLLLLLLdd..",
+      "..dLLcLLLcLLLcLLLcLLLLd.",
+      ".dLcccLLcccLLcccLLcccLLd",
+      "dccccLccccLccccLccccLccd",
+      "dcccccccccccccccccccccd.",
+      ".ddcccccccccccccccccdd..",
+      "...dddddddddddddddddd...",
     ],
     { d: CRUST_D, L: CRUST_L, c: CRUST },
   );
+}
+function melonPan(g: PixelGfx, cx: number, cy: number) {
+  g.ellipse(cx, cy, 7, 6, CRUST_D);
+  g.ellipse(cx, cy - 1, 6, 5, MELON_D);
+  g.ellipse(cx, cy - 1, 6, 4, MELON);
+  // こうしの筋（ななめに交わる）
+  for (let y = cy - 4; y <= cy + 2; y++)
+    for (let x = cx - 5; x <= cx + 5; x++) {
+      const dx = (x - cx) / 6;
+      const dy = (y - cy + 1) / 4.5;
+      if (dx * dx + dy * dy > 0.8) continue;
+      if ((x + y) % 4 === 0 || (x - y + 100) % 4 === 0) g.px(x, y, MELON_D);
+    }
+  g.px(cx - 3, cy - 4, "#fff0b8");
+  g.px(cx - 2, cy - 4, "#fff0b8");
+  g.px(cx - 4, cy - 3, "#fff0b8");
 }
 function croissant(g: PixelGfx, x: number, y: number) {
   g.blit(
     x,
     y,
-    ["...dddd...", "..dLLdLd..", ".dLdLLdLd.", "dLcdLcdcLd", "dccddddccd", ".dd....dd."],
+    [
+      "......dddd......",
+      "....ddLLLLdd....",
+      "..ddLdLLLLdLdd..",
+      ".dLLdLLcLLLdLLd.",
+      "dLcdLLccccLLdcLd",
+      "dccdLcccccccdccd",
+      ".ddcdcccccccdcdd",
+      "...ddccccccccdd.",
+      ".....dddddddd...",
+    ],
     { d: CRUST_D, L: CRUST_L, c: CRUST },
   );
-}
-function melonPan(g: PixelGfx, cx: number, cy: number) {
-  g.ellipse(cx, cy, 5, 4, CRUST_D);
-  g.ellipse(cx, cy - 1, 4, 3, MELON_D);
-  g.ellipse(cx, cy - 1, 4, 2, MELON);
-  g.rect(cx - 3, cy - 3, 7, 1, MELON);
-  // こうしの筋
-  for (const dx of [-3, -1, 1, 3]) g.px(cx + dx, cy - 2, MELON_D);
-  for (const dx of [-2, 0, 2]) g.px(cx + dx, cy, MELON_D);
-  g.px(cx - 2, cy - 3, "#fff0b8");
-  g.px(cx - 1, cy - 3, "#fff0b8");
-}
-function swirl(g: PixelGfx, x: number, y: number) {
-  g.blit(
-    x,
-    y,
-    [".ddddddd.", "dLLLLLLLd", "dLdddddLd", "dLdLLLdLd", "dLdLddLLd", "dLLdLLLcd", ".dcccccd.", "..ddddd.."],
-    { d: CRUST_D, L: CRUST_L, c: CRUST },
-  );
-}
-function anPan(g: PixelGfx, cx: number, cy: number) {
-  g.ellipse(cx, cy, 3, 3, CRUST_D);
-  g.ellipse(cx, cy - 1, 2, 2, CRUST);
-  g.hline(cx - 1, cy - 3, 2, CRUST_L);
-  // まんなかの けしの実
-  g.px(cx, cy - 2, "#2a1a14");
-  g.px(cx + 1, cy - 2, "#2a1a14");
 }
 
 /** キラッ（小→大） */
@@ -288,7 +290,7 @@ function mark(g: PixelGfx, body: string, eye: string) {
 }
 
 const KX = 47;
-const KY = 2;
+const KY = 11; // 肩（小さい版の16段目）から下は 天板のうしろに隠れる
 
 export const art: LabelArt = {
   slug: "bakery",
@@ -303,33 +305,32 @@ export const art: LabelArt = {
     g.hline(0, 15, 68, SHELF);
 
     // こすくまくん（札のとなり。姿は kosukuma.ts のまま。まばたきだけ）
+    // ユーザーの指定で 肩より上だけ見せる。体は天板のうしろ
     drawKosukumaSmall(g, KX, KY, { blink: k === 3 });
 
     // ── 札と題字 ─────────────────────────────────────────
     sign(g);
-    g.blit(SIGN_X + 1, 5, T_PANYA, { "#": INK });
-    g.blit(SIGN_X + 2, 19, T_SIM, { "#": INK });
+    g.blit(SIGN_X + 1, 4, T_PANYA, { "#": INK });
+    g.blit(SIGN_X + 2, 16, T_SIM, { "#": INK });
 
-    // ── 天板（木のふちに クリーム色の紙。右下はレースのふち）──────
-    g.rect(0, 30, 68, 10, WOOD_D);
-    g.hline(0, 30, 68, WOOD);
-    g.rect(0, 31, 68, 9, PAPER_D);
-    g.hline(0, 31, 68, WOOD_L);
+    // ── 天板（木のふちに クリーム色の紙）────────────────────
+    g.rect(0, 26, 68, 14, WOOD_D);
+    g.hline(0, 26, 68, WOOD);
+    g.rect(0, 27, 68, 12, PAPER_D);
+    g.hline(0, 27, 68, WOOD_L);
     g.hline(0, 38, 68, WOOD);
 
-    // パン
-    baguette(g, 2, 29);
-    croissant(g, 20, 30);
-    melonPan(g, 36, 33);
-    swirl(g, 43, 29);
-    anPan(g, 55, 34);
+    // パン（大きく3つ）
+    baguette(g, 1, 29);
+    melonPan(g, 32, 32);
+    croissant(g, 40, 28);
 
-    // キラッ（メロンパン → バゲット → うずまきパン を渡っていく）
-    if (k === 0) glint(g, 38, 31, true);
-    else if (k === 1) glint(g, 38, 31, false);
-    else if (k === 2) glint(g, 9, 31, false);
-    else if (k === 3) glint(g, 9, 31, true);
-    else if (k === 4) glint(g, 47, 32, false);
+    // キラッ（メロンパン → バゲット → クロワッサン を渡っていく）
+    if (k === 0) glint(g, 29, 28, true);
+    else if (k === 1) glint(g, 29, 28, false);
+    else if (k === 2) glint(g, 9, 30, false);
+    else if (k === 3) glint(g, 9, 30, true);
+    else if (k === 4) glint(g, 46, 29, false);
 
     // ── ふち ─────────────────────────────────────────────
     g.frame(0, 0, 68, 40, NIGHT);
