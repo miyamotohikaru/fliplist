@@ -42,6 +42,7 @@ const TITLE_BREAKS: Record<string, string> = {
   reversecrane: "おえかき◇ぬいぐるみバトル",
   kyokan: "教習所の◇教官シュミレーター",
   aquarium: "アクアリウム◇シミュレーター",
+  machigai: "まちがいさがし◇メーカー",
 };
 
 /**

@@ -605,6 +605,18 @@ export const FLIPS: Flip[] = [
     date: "2026-12-29",
     owner: "",
     shell: "black",
+  },  {
+    slug: "machigai",
+    code: "HVC-MC",
+    title: "まちがいさがしメーカー",
+    kana: "まちがいさがしめーかー",
+    romaji: "SPOT THE DIFFERENCE MAKER",
+    desc: "好きな物をならべて間違いをかくし◇自分だけのまちがいさがしを作れるゲーム",
+    url: "https://machigai.kosukuma.com/",
+    status: "released",
+    date: "2027-01-02",
+    owner: "",
+    shell: "lime",
   },
 ];
 
