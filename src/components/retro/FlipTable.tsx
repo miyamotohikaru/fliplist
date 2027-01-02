@@ -51,6 +51,7 @@ const TITLE_BREAKS: Record<string, string> = {
   somen: "流しそうめん◇スライダー",
   bakery: "パン屋さん◇シミュレーター",
   mochitsuki: "ふたりで◇もちつき",
+  mujintou: "無人島生存◇シュミレーター",
 };
 
 /**

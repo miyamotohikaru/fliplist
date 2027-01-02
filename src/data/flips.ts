@@ -735,6 +735,19 @@ export const FLIPS: Flip[] = [
     owner: "",
     shell: "lime",
   },
+  {
+    slug: "mujintou",
+    code: "HVC-MJ",
+    title: "無人島生存シュミレーター",
+    kana: "むじんとうせいぞんしゅみれーたー",
+    romaji: "DESERT ISLAND SURVIVAL SIMULATOR",
+    desc: "家にある物から7つ選んで◇無人島で何時間生きられるか試すゲーム",
+    url: "https://mujintou-seizon.kosukuma.com/",
+    status: "released",
+    date: "2027-01-02",
+    owner: "",
+    shell: "skyblue",
+  },
 ];
 
 /** ふりっぷの定義。こす.くま本人の言葉なので一字も変えない。 */
