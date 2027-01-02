@@ -43,6 +43,14 @@ const TITLE_BREAKS: Record<string, string> = {
   kyokan: "教習所の◇教官シュミレーター",
   aquarium: "アクアリウム◇シミュレーター",
   machigai: "まちがいさがし◇メーカー",
+  dashcat: "ドラねこ◇ダッシュ",
+  hitthecorner: "DVDのアレを◇角にピッタリはめるゲーム",
+  otoshiana: "落とし穴◇シミュレーター",
+  knock100: "こすくまくんの◇100本ノック",
+  yasashisa: "やさしさ◇シミュレーター",
+  somen: "流しそうめん◇スライダー",
+  bakery: "パン屋さん◇シミュレーター",
+  mochitsuki: "ふたりで◇もちつき",
 };
 
 /**
