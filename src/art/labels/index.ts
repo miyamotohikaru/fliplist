@@ -43,6 +43,15 @@ import { art as art_reversecrane } from "./reversecrane";
 import { art as art_kyokan } from "./kyokan";
 import { art as art_aquarium } from "./aquarium";
 import { art as art_machigai } from "./machigai";
+import { art as art_dashcat } from "./dashcat";
+import { art as art_lastone } from "./lastone";
+import { art as art_hitthecorner } from "./hitthecorner";
+import { art as art_otoshiana } from "./otoshiana";
+import { art as art_knock100 } from "./knock100";
+import { art as art_yasashisa } from "./yasashisa";
+import { art as art_somen } from "./somen";
+import { art as art_bakery } from "./bakery";
+import { art as art_mochitsuki } from "./mochitsuki";
 
 // 並び順は flips.ts と揃えてある。
 const ALL: LabelArt[] = [
@@ -90,6 +99,15 @@ const ALL: LabelArt[] = [
   art_kyokan,
   art_aquarium,
   art_machigai,
+  art_dashcat,
+  art_lastone,
+  art_hitthecorner,
+  art_otoshiana,
+  art_knock100,
+  art_yasashisa,
+  art_somen,
+  art_bakery,
+  art_mochitsuki,
 ];
 
 export const LABELS: Record<string, LabelArt> = Object.fromEntries(
