@@ -17,7 +17,7 @@ import { drawKosukumaSmall } from "../kosukuma";
 //
 // 動くもの（1周3秒・6コマ、0.5秒ずつ。ゆったり）:
 //   焼きたてのパンに「キラッ」が渡っていく（メロンパン → バゲット → うずまきパン → なし）。
-//   こすくまくんは 3コマ目に まばたき。0コマ目は メロンパンが光り、目を開けた絵。
+//   こすくまくんは動かさない（まばたきで目を閉じると、鼻が口に見えるのでやめた）。0コマ目は メロンパンが光る絵。
 
 const NIGHT = "#2e1f18";
 const NIGHT_L = "#46302a";
@@ -304,9 +304,9 @@ export const art: LabelArt = {
     g.hline(0, 14, 68, SHELF_L);
     g.hline(0, 15, 68, SHELF);
 
-    // こすくまくん（札のとなり。姿は kosukuma.ts のまま。まばたきだけ）
+    // こすくまくん（札のとなり。姿は kosukuma.ts のまま）
     // ユーザーの指定で 肩より上だけ見せる。体は天板のうしろ
-    drawKosukumaSmall(g, KX, KY, { blink: k === 3 });
+    drawKosukumaSmall(g, KX, KY);
 
     // ── 札と題字 ─────────────────────────────────────────
     sign(g);
