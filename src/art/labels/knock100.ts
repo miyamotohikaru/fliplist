@@ -4,11 +4,10 @@ import type { PixelGfx } from "../gfx";
 // こすくまくんの100本ノック — こすくまくんが打つ100本のノックを、何本キャッチできるか挑戦する。
 // 最初のボールにタッチして、そのまま線をなぞってキャッチする。
 //
-// 図の骨組み: 実物（OGの絵）どおり、外野の芝と 内野の土のグラウンド。
-//   こすくまくんは出さない（一覧で となりの「スマホを置くゲーム」「やさしさシミュレーター」と
-//   同じ立ち姿が並ぶので、ユーザーの指示で外した 2027-01-02）。
-//   左上に 自分のグラブ。右の外から打ちこまれたボールが、青い線でつながって グラブまで並ぶ
-//   （ゲームの「タッチして そのまま なぞろう！」の見本の絵と同じ、線でつながった玉）。
+// 図の骨組み: 横から見たグラウンド。左で 選手が低くかまえ、右のボールかごの方から
+//   ゴロが つぎつぎと はねながら飛んでくる（100本ノックの「休みなく来る」感じ）。
+//   右上の得点板は ゲームと同じ「○/100」。選手の頭に あせ。
+//   こすくまくんは出さない（一覧で となりのカセットと同じ立ち姿が並ぶので、ユーザーの指示で外した 2027-01-02）。
 //   題字は OG のとおり、クリーム色の札に焦げ茶の字。「こすくまくんの」は小さく上に、「100本ノック」は大きく下に。
 //   「100本ノック」は ゲーム内の字（M PLUS Rounded 1c、OFL）の Black を12pxで焼いたもの。
 //   横幅が札に入らないので、横を0.88に縮めて1字ずつ焼き、字のあいだを1pxに詰めた。
@@ -16,10 +15,9 @@ import type { PixelGfx } from "../gfx";
 //   （Murecho も M PLUS Rounded も 7〜8px に縮めると化けて読めない）。
 //
 // 動くもの（1周3秒・6コマ、0.5秒ずつ。ゆったり）:
-//   0コマ目（止まっているときの絵）＝ ボール4つが線でつながって飛んできたところ。
-//   いちばん手前のボールに「ここにタッチ」の輪。
-//   1〜4コマ目で グラブが線をなぞって、1つずつキャッチしていく。4コマ目で全部とれて きらっ。
-//   5コマ目は グラブが戻って 次のノックを待つ。
+//   ボール3つが 12ドットおきに並んで、1コマ2ドットずつ左へ はねながら進む（6コマでちょうど1つ分。切れ目なく続く）。
+//   3コマ目で いちばん左のボールが グラブに入って きらっ、得点板が 36/100 → 37/100。
+//   0コマ目（止まっているときの絵）は ボール3つが飛んでくるところ。
 
 const FENCE = "#3b8a6a";
 const GRASS = "#8fd05a";
@@ -72,21 +70,21 @@ function kanaRow(g: PixelGfx, x: number, y: number, s: string, c: string) {
   }
 }
 
-// ── グラブ（こちらに手のひらを向けた自分のグラブ）──────────
-// d ふち / o 革 / l 明るい革 / p ポケット
-const GLOVE_ROWS = [
-  "..d.d.d..",
-  ".dodododd",
-  ".dododold",
-  "ddooooold",
-  "dloppppod",
-  "dlopppppd",
-  ".dopppod.",
-  "..doood..",
-  "...ddd...",
-];
-function glove(g: PixelGfx, cx: number, cy: number) {
-  g.blit(cx - 4, cy - 4, GLOVE_ROWS, { d: GLOVE_D, o: GLOVE, l: GLOVE_L, p: "#e8a868" });
+// ── 小さい数字（得点板）3x5 ─────────────────────────
+const DIGIT: Record<string, readonly string[]> = {
+  "0": ["###", "#.#", "#.#", "#.#", "###"],
+  "1": [".#", "##", ".#", ".#", ".#"],
+  "3": ["###", "..#", "###", "..#", "###"],
+  "6": ["###", "#..", "###", "#.#", "###"],
+  "7": ["###", "..#", ".#.", ".#.", ".#."],
+  "/": ["..#", "..#", ".#.", "#..", "#.."],
+};
+function digits(g: PixelGfx, x: number, y: number, s: string, c: string) {
+  for (const ch of s) {
+    const rows = DIGIT[ch];
+    g.blit(x, y, rows, { "#": c });
+    x += rows[0].length + 1;
+  }
 }
 
 /** 白いボール（焦げ茶のふち、赤い縫い目1点） */
@@ -103,88 +101,121 @@ function sparkle(g: PixelGfx, cx: number, cy: number, r: number) {
   g.px(cx, cy + r, WHITE);
   g.px(cx - r, cy, WHITE);
   g.px(cx + r, cy, WHITE);
-  if (r > 5) {
-    g.px(cx, cy - r - 1, WHITE);
-    g.px(cx - r - 1, cy, WHITE);
-  }
 }
 
+// ── 選手（横向き・右を向いて低くかまえる）────────────────
+// k 紺のふち / n 紺のぼうし / h かみ / s はだ / w ユニフォーム / d 影の白
+const PLAYER = [
+  "..kkkkk.....",
+  ".knnnnnk....",
+  ".knnnnnkkkk.",
+  ".khhhsssk...",
+  "..khsssssk..",
+  "..khssssk...",
+  "..kkwwwkk...",
+  ".kwwwwwwwk..",
+  ".kwwwwwwwwk.",
+  ".kdwwwwkkkk.",
+  ".kkkkkkk....",
+  ".kwwwwwwk...",
+  "kwwk..kwwk..",
+  "kwk....kwk..",
+  "kkk....kkkk.",
+];
 
-// ── 発行元の印 ──────────────────────────────────────────
+/** グラブ */
+function glove(g: PixelGfx, x: number, y: number) {
+  g.disc(x, y, 2, GLOVE_D);
+  g.disc(x, y, 1, GLOVE);
+  g.px(x + 1, y - 1, GLOVE_L);
+}
+
 const MARK = ["#...#", ".###.", "#####", "#o#o#", ".#o#."];
 function mark(g: PixelGfx, body: string, eye: string) {
   g.blit(61, 33, MARK, { "#": body, o: eye });
 }
 
-// ボールの位置（グラブ側から）。グラブは 0=はじめの位置、1〜4=そのボールの位置
-const G0: [number, number] = [6, 6];
-const BALLS: [number, number][] = [
-  [15, 7],
-  [27, 8],
-  [39, 9],
-  [51, 10],
-];
+const PX = 3; // 選手の左はし
+const PY = 4; // 選手の上はし
+const GROUND = 18; // ボールがはねる地面
+const GLOVE_X = PX + 13;
+const GLOVE_Y = GROUND - 2;
+const SPACING = 12;
+/** はねる高さ（着地から着地まで12ドット） */
+function bounceH(x: number) {
+  const p = ((((x - GLOVE_X) % SPACING) + SPACING) % SPACING) / SPACING;
+  return Math.round(Math.sin(p * Math.PI) * 5);
+}
 
 export const art: LabelArt = {
   slug: "knock100",
   swatch: [DIRT, GRASS, CREAM, INK, BLUE],
   draw: (g, t) => {
     const k = Math.floor(t * 6) % 6;
-    // 0=打った 1〜3=なぞってキャッチ 4=全部とれた 5=次を待つ
-    const at = k <= 4 ? k : 0; // グラブの位置（0=はじめ）
-    const left = k === 0 ? 0 : k <= 4 ? k : 4; // とったボールの数
 
     // ── グラウンド ───────────────────────────────────────
     g.rect(0, 0, 68, 40, GRASS);
-    for (let y = 2; y < 14; y += 4) g.rect(0, y, 68, 2, GRASS_L);
     g.rect(0, 0, 68, 1, FENCE);
-    g.ellipse(56, 44, 74, 33, DIRT);
+    g.rect(0, 3, 68, 1, GRASS_L);
+    g.rect(0, 7, 68, 33, DIRT);
+    g.hline(0, 7, 68, DIRT_D);
     for (const [x, y, w] of [
-      [4, 24, 7],
-      [30, 20, 6],
-      [52, 30, 5],
-      [20, 16, 4],
+      [24, 10, 5],
+      [44, 12, 6],
+      [8, 11, 3],
     ] as const)
-      g.hline(x, y, w, DIRT_D);
-    g.hline(40, 17, 5, DIRT_L);
+      g.hline(x, y, w, DIRT_L);
 
-    // ── 線でつながったボール と グラブ ─────────────────────
-    const [gx, gy] = at === 0 ? G0 : BALLS[at - 1];
-    if (left < 4) {
-      // なぞる線（グラブから 残りのボールへ）
-      let [px, py] = [gx, gy];
-      for (let i = left; i < 4; i++) {
-        const [bx, by] = BALLS[i];
-        g.line(px, py, bx, by, BLUE);
-        g.line(px, py + 1, bx, by + 1, BLUE);
-        [px, py] = [bx, by];
-      }
-      for (let i = left; i < 4; i++) {
-        const [bx, by] = BALLS[i];
-        if (i === left) {
-          // いちばん手前のボールに「ここにタッチ」の輪
-          g.ring(bx, by, 4, BLUE_L, 1);
-        }
-        ball(g, bx, by);
-      }
+    // ── ボールのかご（右。ここからノックが来る）──────────────
+    g.rect(57, 13, 9, 6, BLUE);
+    g.hline(57, 18, 9, "#1786b4");
+    g.frame(57, 13, 9, 6, INK);
+    for (const [bx, by] of [
+      [58, 11],
+      [61, 11],
+      [64, 11],
+      [60, 10],
+      [63, 10],
+    ] as const) {
+      g.disc(bx, by + 1, 1, INK);
+      g.px(bx, by + 1, WHITE);
     }
-    glove(g, gx, gy);
-    if (k >= 1 && k <= 4) sparkle(g, gx, gy, k === 4 ? 6 : 5);
 
-    // ── 打ちこまれてきた方向（右の外へのびる線）──────────
-    if (left < 4) {
-      const [lx, ly] = BALLS[3];
-      for (let x = lx + 4; x < 68; x += 3) g.px(x, ly + 1 + Math.floor((x - lx) / 12), BLUE_L);
+    // ── 得点板（○/100）──────────────────────────────────
+    // ボールは1コマ2ドットずつ左へ。3コマ目で いちばん左のボールがグラブに入る
+    const off = (((6 - k * 2) % SPACING) + SPACING) % SPACING;
+    const xs = [0, 1, 2, 3].map((i) => GLOVE_X + off + i * SPACING);
+    const caughtNow = k === 3;
+    const count = k >= 3 ? 37 : 36;
+    g.rect(42, 1, 25, 8, FENCE);
+    g.frame(42, 1, 25, 8, INK);
+    digits(g, 44, 2, `${count}/100`, WHITE);
+
+    // ── ゴロ（つぎつぎに来る）──────────────────────────────
+    for (const x of xs) {
+      if (x <= GLOVE_X || x > 53) continue;
+      const h = bounceH(x);
+      g.hline(x - 1, GROUND + 1, 3, DIRT_D);
+      ball(g, x, GROUND - 1 - h);
     }
+
+    // ── 選手 ─────────────────────────────────────────────
+    g.ellipse(PX + 6, GROUND + 1, 7, 1, DIRT_D);
+    g.blit(PX, PY, PLAYER, { k: INK, n: "#22366e", h: "#4a2e1c", s: "#f2c49a", w: WHITE, d: "#d8dce4" });
+    glove(g, GLOVE_X, GLOVE_Y);
+    if (caughtNow) {
+      ball(g, GLOVE_X, GLOVE_Y - 1);
+      sparkle(g, GLOVE_X, GLOVE_Y - 1, 4);
+    }
+    // あせ
+    g.px(PX + 1, PY + 4 + (k % 2), BLUE_L);
+    g.px(PX, PY + 6 + (k % 2), BLUE_L);
 
     // ── 題字の札 ─────────────────────────────────────────
-    // 上の段（こすくまくんの）と下の段（100本ノック）を1枚の札に
-    g.rect(0, 16, 58, 24, CREAM_D);
-    g.rect(1, 17, 56, 22, CREAM);
-    g.px(0, 16, DIRT);
-    g.px(57, 16, DIRT);
-    kanaRow(g, 2, 18, SMALL_TITLE, INK);
-    g.blit(2, 27, T_KNOCK, { "#": INK });
+    g.rect(0, 20, 58, 20, CREAM_D);
+    g.rect(1, 21, 56, 18, CREAM);
+    kanaRow(g, 2, 21, SMALL_TITLE, INK);
+    g.blit(2, 28, T_KNOCK, { "#": INK });
 
     mark(g, INK, CREAM);
   },
