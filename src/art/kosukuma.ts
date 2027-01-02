@@ -144,3 +144,49 @@ export function drawKosukuma(g: PixelGfx, x: number, y: number, o: KumaOptions =
 export function drawKosukumaSmall(g: PixelGfx, x: number, y: number, o: KumaOptions = {}) {
   draw(g, SMALL, EYES.small, x, y, o);
 }
+
+// ── 手をふる こすくまくん（やさしさシミュレーターのゲーム内の絵）────────
+// 出典: kindnesssimulator.kosukuma.com/kosukuma/rig/cheer.json（ゲームの中で動く
+// 公式の部品。右手を上げて手をふる「cheer」の姿）。ユーザーの指定で、やさしさ
+// シミュレーターのカセットにはこの姿をそのまま使う。
+// 部品を重ねた絵の画素を面積で数えて 1ドットずつ振り分けたもの（手で描き直さない）。
+// 顔の点とほくろは実測した割合の位置に打ち直している:
+//   目 = 左41% / 右58%、高さ41%　鼻 = 50% / 45%　ほくろ = 68% / 80%
+/** 手をふる姿。19 x 28。 */
+export const KUMA_CHEER_SIZE = { w: 19, h: 28 };
+
+const CHEER = [
+  ".####...###...####.",
+  "##oo###########oo##",
+  "#ooo##ooooooo##ooo#",
+  "#oo#ooooooooooo#oo#",
+  "#o#ooooooooooooo#o#",
+  ".##ooooooooooooo##.",
+  ".#ooooooooooooooo#.",
+  ".#ooooooooooooooo#.",
+  "##ooooooooooooooo#.",
+  "##ooooooooooooooo#.",
+  "#oooooooooooooooo#.",
+  "##ooooo#ooo#ooooo#.",
+  "##ooooooo#ooooooo#.",
+  ".#ooooooooooooooo#.",
+  ".##ooooooooooooo###",
+  "..##ooooooooooo#oo#",
+  "...###oooooooo#ooo#",
+  "..#oooooooooooooo#.",
+  ".#oo#oooooooooo##..",
+  ".#o#ooooooooooo#...",
+  "..##ooooooooooo##..",
+  "..##ooooooooooo##..",
+  "..##oooooooomoo#...",
+  "...#ooooooooooo#...",
+  "....##ooooooo##....",
+  "....###########....",
+  "....#oooo#oooo#....",
+  ".....#########.....",
+];
+
+/** 手をふるこすくまくん（やさしさシミュレーターの絵）。19 x 28。 */
+export function drawKosukumaCheer(g: PixelGfx, x: number, y: number, o: KumaOptions = {}) {
+  draw(g, CHEER, [[7, 11], [11, 11]], x, y, o);
+}
